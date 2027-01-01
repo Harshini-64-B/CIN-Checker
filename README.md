@@ -296,9 +296,3 @@ AI tools -- ChatGPT and Gemini -- were used throughout the development process, 
 The development process involved reviewing AI-generated suggestions, checking implementation details, testing functionality and making corrections where necessary.
 
 The complete AI conversation exports are maintained in the `ai-chats/` directory in Markdown format as part of the project repository.
-
----
-
-**Repository:** https://github.com/Harshini-64-B/CIN-Checker
-
-**Live Application:** https://cin-checker-v4h7.onrender.com/
