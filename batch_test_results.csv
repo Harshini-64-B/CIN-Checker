@@ -1,0 +1,5 @@
+dataset,input_count,http_status,response_time_ms,valid_results,invalid_results,validity_mismatches,entity_type_mismatches,traced_peak_memory_mb,traced_current_memory_mb,process_rss_before_mb,process_rss_after_mb,error_count,errors
+identifiers_500.csv,500,200,25.798,100,400,0,0,0.84,0.31,37.246,38.25,0,
+identifiers_1000.csv,1000,200,33.11,200,800,0,0,1.428,0.352,38.215,39.023,0,
+identifiers_2000.csv,2000,200,65.035,400,1600,0,0,2.85,0.68,38.984,40.609,0,
+identifiers_5000.csv,5000,200,157.398,1000,4000,0,0,7.127,1.665,41.023,44.008,0,

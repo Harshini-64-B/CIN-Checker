@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Validate and decode Indian CIN and LLPIN identifiers.">
+    <title>cin-checker | CIN &amp; LLPIN Validator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>cin-checker</h1>
+            <p class="subtitle">CIN &amp; LLPIN Validator</p>
+            <p class="description">Validate and decode Indian corporate identification numbers.</p>
+        </header>
+
+        <section class="input-section" aria-labelledby="input-heading">
+            <label id="input-heading" for="identifiers">Enter CINs or LLPINs</label>
+            <p class="input-help">
+                Enter one identifier per line. You can submit multiple identifiers together.
+            </p>
+
+            <textarea
+                id="identifiers"
+                rows="9"
+                placeholder="Enter one identifier per line...&#10;&#10;Example:&#10;L17110MH1973PLC019786&#10;U72900KA2015PTC082345&#10;AAC-1234&#10;XYZ-5678"
+                spellcheck="false"
+            ></textarea>
+
+            <div class="input-footer">
+                <span id="input-error" class="error-message" role="alert" aria-live="polite"></span>
+
+                <div class="input-buttons">
+                    <button id="clear-textarea" class="secondary-button" type="button">
+                        Clear textarea
+                    </button>
+                    <button id="validate-btn" type="button">
+                        Validate Identifiers
+                    </button>
+                </div>
+            </div>
+
+            <p id="input-error" class="error-message" role="alert" aria-live="polite"></p>
+        </section>
+
+        <section
+            id="results-section"
+            class="results-section"
+            hidden
+            aria-labelledby="results-heading"
+        >
+            <h2 id="results-heading">Results</h2>
+
+            <div class="filter-panel" aria-label="Filter and search validation results">
+                <div class="filter-grid">
+                    <div class="filter-control">
+                        <label for="status-filter">Validation status</label>
+                        <select id="status-filter">
+                            <option value="all">All statuses</option>
+                            <option value="valid">Valid</option>
+                            <option value="invalid">Invalid</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-control">
+                        <label for="entity-filter">Entity type</label>
+                        <select id="entity-filter">
+                            <option value="all">All entity types</option>
+                            <option value="CIN">CIN</option>
+                            <option value="LLPIN">LLPIN</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="cin-filters" class="cin-filters" hidden>
+                    <p class="filter-subheading">CIN details</p>
+
+                    <div class="filter-grid">
+                        <div class="filter-control">
+                            <label for="state-filter">State</label>
+                            <select id="state-filter">
+                                <option value="all">All states</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-control">
+                            <label for="listing-filter">Listing status</label>
+                            <select id="listing-filter">
+                                <option value="all">All listing statuses</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-control">
+                            <label for="year-filter">Incorporation year</label>
+                            <select id="year-filter">
+                                <option value="all">All years</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-control">
+                            <label for="company-filter">Company type</label>
+                            <select id="company-filter">
+                                <option value="all">All company types</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-row">
+                    <div class="filter-control search-control">
+                        <label for="search-input">Search identifier</label>
+                        <input
+                            id="search-input"
+                            type="search"
+                            placeholder="Search by CIN or LLPIN..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <button id="clear-search" class="secondary-button" type="button">
+                        Clear search
+                    </button>
+
+                    <button id="clear-filters" class="secondary-button" type="button">
+                        Clear filters
+                    </button>
+                </div>
+            </div>
+
+            <p id="results-count" class="results-count" aria-live="polite"></p>
+
+            <div id="results-container" class="results-container" aria-live="polite"></div>
+
+            <nav class="pagination" aria-label="Results pages">
+                <button
+                    id="prev-page"
+                    class="secondary-button"
+                    type="button"
+                    disabled
+                >
+                    Previous
+                </button>
+
+                <span id="pagination-info" aria-live="polite">Page 1</span>
+
+                <button
+                    id="next-page"
+                    class="secondary-button"
+                    type="button"
+                    disabled
+                >
+                    Next
+                </button>
+            </nav>
+        </section>
+    </main>
+</body>
+</html>
